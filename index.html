@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Dicas práticas para entender empréstimos, comparar opções e cuidar melhor do seu dinheiro.">
+  <title>Crédito com Clareza — Blog de empréstimos</title>
+  <style>
+    :root {
+      --ink:#17231f; --muted:#64716b; --green:#176b50; --green-dark:#104b39;
+      --mint:#e9f4ee; --cream:#f8f8f3; --line:#e4e9e4; --gold:#e8b85b;
+      --white:#fff; --shadow:0 18px 50px rgba(22,47,36,.10);
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--cream);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.6}
+    a{color:inherit;text-decoration:none}
+    button,input{font:inherit}
+    .container{width:min(1140px,calc(100% - 40px));margin:auto}
+    .topbar{background:var(--green-dark);color:#eaf4ee;font-size:12px;padding:8px 0;text-align:center;letter-spacing:.04em}
+    header{background:rgba(255,255,255,.92);backdrop-filter:blur(14px);position:sticky;top:0;z-index:20;border-bottom:1px solid var(--line)}
+    .nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .brand{display:flex;align-items:center;gap:11px;font-weight:850;font-size:19px;letter-spacing:-.7px}
+    .brand-mark{width:38px;height:38px;border-radius:13px;background:var(--green);display:grid;place-items:center;color:white;font-size:20px}
+    .nav-links{display:flex;align-items:center;gap:30px;color:#43534b;font-size:14px;font-weight:650}
+    .nav-links a:hover{color:var(--green)}
+    .nav-cta,.btn{background:var(--green);color:white;padding:12px 19px;border-radius:999px;font-weight:750;font-size:13px;display:inline-flex;align-items:center;justify-content:center;border:0;cursor:pointer;transition:.2s}
+    .nav-cta:hover,.btn:hover{background:var(--green-dark);transform:translateY(-2px)}
+    .menu-btn{display:none;background:none;border:0;font-size:25px;color:var(--ink);cursor:pointer}
+    .hero{padding:76px 0 70px;overflow:hidden;background:radial-gradient(circle at 82% 20%,#d9eadf 0,transparent 31%),linear-gradient(120deg,#f8f8f3 0%,#edf5ee 100%)}
+    .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:55px;align-items:center}
+    .eyebrow{display:inline-flex;align-items:center;gap:8px;color:var(--green);font-size:11px;font-weight:850;letter-spacing:.14em;text-transform:uppercase}
+    .eyebrow:before{content:"";width:22px;height:2px;background:var(--gold)}
+    h1{font-size:clamp(42px,5.2vw,67px);line-height:1.04;letter-spacing:-3px;margin:19px 0 20px;max-width:650px}
+    h1 span{color:var(--green)}
+    .hero-copy{color:#59675f;font-size:17px;max-width:530px;margin:0 0 29px}
+    .hero-actions{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+    .text-link{font-size:13px;font-weight:800;color:var(--green);border-bottom:1px solid #9ebcaf;padding-bottom:3px}
+    .trust-row{display:flex;gap:22px;flex-wrap:wrap;margin-top:36px;color:#6c7972;font-size:11px;font-weight:650}
+    .trust-row span:before{content:"✓";color:var(--green);font-weight:900;margin-right:7px}
+    .hero-visual{position:relative;min-height:420px}
+    .hero-photo{position:absolute;inset:5px 5px 5px 38px;border-radius:28px;overflow:hidden;box-shadow:var(--shadow);background:#d8e4d9}
+    .hero-photo img{width:100%;height:100%;object-fit:cover;display:block}
+    .photo-shade{position:absolute;inset:0;background:linear-gradient(0deg,rgba(12,37,26,.42),transparent 55%)}
+    .floating-card{position:absolute;left:0;bottom:35px;background:white;border:1px solid #edf0eb;border-radius:17px;padding:17px 19px;box-shadow:var(--shadow);width:205px}
+    .floating-card small{display:block;color:var(--muted);font-size:10px;font-weight:750;text-transform:uppercase;letter-spacing:.08em}
+    .floating-card strong{display:block;font-size:22px;color:var(--green);margin:3px 0}
+    .floating-card p{margin:0;color:#738078;font-size:11px}
+    .floating-badge{position:absolute;right:-10px;top:30px;background:#fff;border-radius:14px;padding:12px 15px;box-shadow:var(--shadow);font-size:12px;font-weight:800}
+    .floating-badge span{color:var(--green);font-size:17px;margin-right:5px}
+    .section{padding:78px 0}
+    .section-head{display:flex;justify-content:space-between;align-items:end;gap:25px;margin-bottom:30px}
+    .section-head h2{font-size:clamp(28px,3vw,39px);letter-spacing:-1.4px;line-height:1.12;margin:10px 0 0}
+    .section-head p{color:var(--muted);font-size:13px;max-width:390px;margin:0}
+    .topics{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
+    .topic{background:white;border:1px solid var(--line);border-radius:17px;padding:22px;transition:.2s}
+    .topic:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:#c7d9cd}
+    .topic-icon{width:43px;height:43px;background:var(--mint);border-radius:13px;display:grid;place-items:center;font-size:20px;margin-bottom:17px}
+    .topic h3{font-size:15px;margin:0 0 5px}
+    .topic p{font-size:12px;color:var(--muted);margin:0}
+    .articles-section{background:#fff}
+    .filter-row{display:flex;gap:9px;flex-wrap:wrap;margin:0 0 25px}
+    .filter{border:1px solid var(--line);background:white;color:#5d6a63;border-radius:999px;padding:8px 15px;font-size:12px;font-weight:750;cursor:pointer}
+    .filter.active,.filter:hover{background:var(--green);border-color:var(--green);color:white}
+    .article-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+    .article{border:1px solid var(--line);border-radius:19px;overflow:hidden;background:#fff;transition:.2s}
+    .article:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+    .article[hidden]{display:none}
+    .article-img{height:190px;overflow:hidden;background:#e8eee8}
+    .article-img img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+    .article:hover .article-img img{transform:scale(1.05)}
+    .article-body{padding:21px}
+    .article-meta{display:flex;justify-content:space-between;gap:10px;color:#839087;font-size:10px;font-weight:750;text-transform:uppercase;letter-spacing:.07em}
+    .tag{color:var(--green)}
+    .article h3{font-size:18px;line-height:1.28;letter-spacing:-.4px;margin:12px 0 9px}
+    .article p{font-size:12px;color:var(--muted);margin:0 0 17px}
+    .read-more{font-size:12px;color:var(--green);font-weight:850}
+    .read-more span{font-size:16px;margin-left:5px}
+    .guide{background:var(--green-dark);color:white;position:relative;overflow:hidden}
+    .guide:after{content:"";position:absolute;width:430px;height:430px;border:1px solid rgba(255,255,255,.12);border-radius:50%;right:-90px;top:-190px;box-shadow:0 0 0 45px rgba(255,255,255,.025),0 0 0 90px rgba(255,255,255,.025)}
+    .guide-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center;position:relative;z-index:1}
+    .guide h2{font-size:clamp(30px,3.6vw,44px);line-height:1.1;letter-spacing:-1.6px;margin:15px 0}
+    .guide p{color:#c6d9ce;font-size:14px;max-width:480px}
+    .guide-list{display:grid;gap:13px;margin-top:25px}
+    .guide-list div{display:flex;gap:11px;align-items:center;font-size:13px;color:#e6f0e9}
+    .guide-list b{width:25px;height:25px;border-radius:50%;display:grid;place-items:center;background:#2c785d;color:white;font-size:11px}
+    .check-card{background:white;color:var(--ink);padding:27px;border-radius:21px;box-shadow:0 20px 50px rgba(0,0,0,.14)}
+    .check-card h3{margin:0 0 5px;font-size:20px}
+    .check-card>p{color:var(--muted);font-size:12px;margin:0 0 19px}
+    .check-item{display:flex;gap:11px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line);font-size:12px;color:#4e5c54}
+    .check-item input{accent-color:var(--green);margin-top:3px;width:15px;height:15px}
+    .progress{height:6px;background:#e9eee9;border-radius:10px;margin-top:16px;overflow:hidden}
+    .progress-bar{height:100%;width:0;background:var(--green);transition:.25s}
+    .progress-label{font-size:10px;color:var(--muted);margin-top:7px}
+    .newsletter{padding:70px 0}
+    .newsletter-box{background:#edf4ee;border-radius:24px;padding:42px;display:flex;justify-content:space-between;align-items:center;gap:30px}
+    .newsletter h2{font-size:29px;letter-spacing:-1px;margin:0 0 7px}
+    .newsletter p{font-size:13px;color:var(--muted);margin:0}
+    .newsletter-form{display:flex;gap:8px;min-width:min(420px,100%)}
+    .newsletter-form input{min-width:0;flex:1;border:1px solid #d8e2da;border-radius:999px;background:white;padding:13px 17px;outline:none;font-size:12px}
+    .newsletter-form input:focus{border-color:var(--green)}
+    footer{background:#132c22;color:#d9e7de;padding:42px 0 25px}
+    .footer-top{display:flex;justify-content:space-between;gap:30px;padding-bottom:30px;border-bottom:1px solid rgba(255,255,255,.13)}
+    footer .brand{color:white}
+    footer p{color:#a9bdb1;font-size:11px;max-width:350px}
+    .footer-links{display:flex;gap:23px;align-items:center;flex-wrap:wrap;font-size:11px;color:#c3d3c9}
+    .footer-bottom{padding-top:19px;color:#8fa69a;font-size:10px;line-height:1.7}
+    .disclaimer{background:#f1f3ed;border-left:3px solid var(--gold);padding:13px 16px;color:#69756e;font-size:11px;margin-top:17px}
+    .toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);background:#172d23;color:white;padding:12px 18px;border-radius:999px;font-size:12px;opacity:0;pointer-events:none;transition:.25s;z-index:40;box-shadow:var(--shadow)}
+    .toast.show{opacity:1;transform:translate(-50%,0)}
+    @media(max-width:850px){.hero-grid,.guide-grid{grid-template-columns:1fr;gap:35px}.hero{padding-top:55px}.hero-visual{min-height:360px}.topics{grid-template-columns:repeat(2,1fr)}.article-grid{grid-template-columns:repeat(2,1fr)}.newsletter-box{align-items:flex-start;flex-direction:column}.newsletter-form{min-width:0;width:100%}}
+    @media(max-width:600px){.container{width:min(100% - 30px,1140px)}.nav{height:65px}.nav-links{display:none;position:absolute;left:0;right:0;top:65px;background:white;padding:18px 22px 23px;flex-direction:column;align-items:flex-start;border-bottom:1px solid var(--line);gap:17px}.nav-links.open{display:flex}.nav-cta{display:none}.menu-btn{display:block}.hero{padding:42px 0 50px}h1{letter-spacing:-2px}.hero-copy{font-size:15px}.hero-visual{min-height:300px}.hero-photo{left:17px}.floating-card{width:175px;padding:13px;bottom:20px}.floating-badge{right:0;top:15px}.section{padding:55px 0}.section-head{display:block}.section-head p{margin-top:12px}.topics{gap:10px}.topic{padding:16px}.topic h3{font-size:13px}.topic p{font-size:11px}.article-grid{grid-template-columns:1fr}.article-img{height:205px}.guide-grid{gap:28px}.check-card{padding:21px}.newsletter{padding:48px 0}.newsletter-box{padding:25px 20px}.newsletter h2{font-size:25px}.newsletter-form{flex-direction:column}.newsletter-form .btn{width:100%}.footer-top{flex-direction:column}.footer-links{gap:15px}}
+  </style>
+</head>
+<body>
+  <div class="topbar">INFORMAÇÃO FINANCEIRA PARA DECISÕES MAIS CONSCIENTES</div>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#inicio"><span class="brand-mark">↗</span> crédito<span style="color:var(--green)">com</span>clareza</a>
+      <nav class="nav-links" id="navLinks">
+        <a href="#temas">Temas</a><a href="#artigos">Artigos</a><a href="#guia">Guia rápido</a><a href="#sobre">Sobre o blog</a>
+      </nav>
+      <a class="nav-cta" href="#artigos">Explorar dicas&nbsp; →</a>
+      <button class="menu-btn" id="menuBtn" aria-label="Abrir menu">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">Seu dinheiro, suas escolhas</div>
+          <h1>Empréstimo sem mistério. <span>Decisão com clareza.</span></h1>
+          <p class="hero-copy">Entenda juros, compare propostas e descubra o que observar antes de contratar crédito. Informação simples para escolhas mais seguras.</p>
+          <div class="hero-actions"><a class="btn" href="#artigos">Ler dicas e orientações&nbsp; →</a><a class="text-link" href="#guia">Ver checklist antes de contratar</a></div>
+          <div class="trust-row"><span>Conteúdo educativo</span><span> linguagem simples</span><span>Decisão consciente</span></div>
+        </div>
+        <div class="hero-visual">
+          <div class="hero-photo">
+            <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=1100&q=85" alt="Pessoa organizando documentos e calculadora sobre uma mesa">
+            <div class="photo-shade"></div>
+          </div>
+          <div class="floating-card"><small>Uma boa decisão começa com</small><strong>informação.</strong><p>Compare o custo total, não só a parcela.</p></div>
+          <div class="floating-badge"><span>✓</span> Leia antes de assinar</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="temas">
+      <div class="container">
+        <div class="section-head"><div><div class="eyebrow">Aprenda por assunto</div><h2>Crédito explicado<br>de um jeito simples.</h2></div><p>Comece pelo tema que mais combina com sua dúvida. O objetivo é ajudar você a entender as opções — não pressionar por uma contratação.</p></div>
+        <div class="topics">
+          <a class="topic" href="#artigos" data-topic="planejamento"><div class="topic-icon">🧮</div><h3>Planejamento</h3><p>Saiba quanto cabe no seu orçamento.</p></a>
+          <a class="topic" href="#artigos" data-topic="juros"><div class="topic-icon">📊</div><h3>Juros e taxas</h3><p>Entenda CET, taxas e custo final.</p></a>
+          <a class="topic" href="#artigos" data-topic="seguranca"><div class="topic-icon">🛡️</div><h3>Segurança</h3><p>Identifique golpes e propostas suspeitas.</p></a>
+          <a class="topic" href="#artigos" data-topic="modalidades"><div class="topic-icon">🏦</div><h3>Tipos de crédito</h3><p>Conheça modalidades e diferenças.</p></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section articles-section" id="artigos">
+      <div class="container">
+        <div class="section-head"><div><div class="eyebrow">Biblioteca de conteúdo</div><h2>Dicas para escolher melhor.</h2></div><p>Guias introdutórios para você pesquisar, comparar e fazer perguntas antes de assumir uma dívida.</p></div>
+        <div class="filter-row" aria-label="Filtrar artigos">
+          <button class="filter active" data-filter="todos">Todos os artigos</button>
+          <button class="filter" data-filter="planejamento">Planejamento</button>
+          <button class="filter" data-filter="juros">Juros e taxas</button>
+          <button class="filter" data-filter="seguranca">Segurança</button>
+          <button class="filter" data-filter="modalidades">Modalidades</button>
+        </div>
+        <div class="article-grid" id="articleGrid">
+          <article class="article" data-category="juros">
+            <div class="article-img"><img loading="lazy" src="https://images.unsplash.com/photo-1554224154-26032ffc0d07?auto=format&fit=crop&w=900&q=80" alt="Calculadora, caderno e planejamento financeiro"></div>
+            <div class="article-body"><div class="article-meta"><span class="tag">Juros e taxas</span><span>5 min de leitura</span></div><h3>O que é CET e por que ele importa?</h3><p>Veja como o Custo Efetivo Total ajuda a comparar o preço real de diferentes propostas de crédito.</p><a class="read-more" href="#guia" data-article="cet">Ler orientação <span>→</span></a></div>
+          </article>
+          <article class="article" data-category="planejamento">
+            <div class="article-img"><img loading="lazy" src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=900&q=80" alt="Gráficos e dados financeiros em uma tela"></div>
+            <div class="article-body"><div class="article-meta"><span class="tag">Planejamento</span><span>4 min de leitura</span></div><h3>Como saber se a parcela cabe no bolso</h3><p>Organize receitas e despesas e avalie o impacto de uma nova prestação no orçamento mensal.</p><a class="read-more" href="#guia" data-article="parcela">Ler orientação <span>→</span></a></div>
+          </article>
+          <article class="article" data-category="seguranca">
+            <div class="article-img"><img loading="lazy" src="https://images.unsplash.com/photo-1563013544-824ae1b704d3?auto=format&fit=crop&w=900&q=80" alt="Pessoa usando cartão e celular para uma operação online"></div>
+            <div class="article-body"><div class="article-meta"><span class="tag">Segurança</span><span>6 min de leitura</span></div><h3>Empréstimo com taxa antecipada: atenção</h3><p>Entenda por que pedidos de depósito antecipado para liberar crédito são um sinal importante de alerta.</p><a class="read-more" href="#guia" data-article="golpe">Ler orientação <span>→</span></a></div>
+          </article>
+          <article class="article" data-category="modalidades">
+            <div class="article-img"><img loading="lazy" src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=900&q=80" alt="Pessoa fazendo pagamento com cartão"></div>
+            <div class="article-body"><div class="article-meta"><span class="tag">Modalidades</span><span>5 min de leitura</span></div><h3>Consignado, pessoal ou com garantia?</h3><p>Conheça diferenças gerais, riscos e pontos para verificar em cada modalidade de empréstimo.</p><a class="read-more" href="#guia" data-article="tipos">Ler orientação <span>→</span></a></div>
+          </article>
+          <article class="article" data-category="planejamento">
+            <div class="article-img"><img loading="lazy" src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=900&q=80" alt="Documentos e anotações em uma mesa de trabalho"></div>
+            <div class="article-body"><div class="article-meta"><span class="tag">Planejamento</span><span>3 min de leitura</span></div><h3>O que conferir antes de assinar um contrato</h3><p>Uma lista de informações que você deve ler com calma antes de aceitar uma proposta.</p><a class="read-more" href="#guia" data-article="contrato">Ler orientação <span>→</span></a></div>
+          </article>
+          <article class="article" data-category="juros">
+            <div class="article-img"><img loading="lazy" src="https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&w=900&q=80" alt="Pessoa calculando despesas e orçamento"></div>
+            <div class="article-body"><div class="article-meta"><span class="tag">Juros e taxas</span><span>4 min de leitura</span></div><h3>Parcela pequena nem sempre é crédito barato</h3><p>Prazo maior pode reduzir a prestação e aumentar o total pago. Entenda essa relação.</p><a class="read-more" href="#guia" data-article="prazo">Ler orientação <span>→</span></a></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section guide" id="guia">
+      <div class="container guide-grid">
+        <div>
+          <div class="eyebrow" style="color:#b8d8c5">Antes de contratar</div>
+          <h2>Uma pausa hoje pode evitar uma dor de cabeça amanhã.</h2>
+          <p>Use este checklist para revisar os pontos essenciais. Marque cada item conforme você verificar as informações da proposta.</p>
+          <div class="guide-list"><div><b>1</b> Compare propostas de instituições diferentes.</div><div><b>2</b> Confira se a instituição é autorizada pelo Banco Central.</div><div><b>3</b> Leia o contrato e guarde uma cópia.</div></div>
+        </div>
+        <div class="check-card">
+          <h3>Checklist do empréstimo</h3><p>O que você já conferiu nesta proposta?</p>
+          <label class="check-item"><input type="checkbox" class="check"> Sei exatamente quanto vou receber.</label>
+          <label class="check-item"><input type="checkbox" class="check"> Conferi a taxa de juros e o CET.</label>
+          <label class="check-item"><input type="checkbox" class="check"> Sei o valor e a quantidade das parcelas.</label>
+          <label class="check-item"><input type="checkbox" class="check"> Verifiquei o custo total e possíveis tarifas.</label>
+          <label class="check-item"><input type="checkbox" class="check"> Não precisei pagar depósito antecipado.</label>
+          <label class="check-item"><input type="checkbox" class="check"> Li o contrato e confirmei a instituição.</label>
+          <div class="progress"><div class="progress-bar" id="progressBar"></div></div>
+          <div class="progress-label" id="progressLabel">0 de 6 itens conferidos</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="newsletter" id="sobre">
+      <div class="container">
+        <div class="newsletter-box">
+          <div><div class="eyebrow">Mais clareza no seu dia a dia</div><h2>Aprender também é economizar.</h2><p>Receba novidades e novos guias educativos. Sem promessas de crédito fácil.</p></div>
+          <form class="newsletter-form" id="newsletterForm"><input type="email" id="email" placeholder="Seu melhor e-mail" aria-label="Seu e-mail" required><button class="btn" type="submit">Quero acompanhar&nbsp; →</button></form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-top">
+        <div><a class="brand" href="#inicio"><span class="brand-mark">↗</span> crédito<span style="color:#a5d0b5">com</span>clareza</a><p>Conteúdo independente de educação financeira para ajudar você a entender melhor o mercado de crédito.</p></div>
+        <div class="footer-links"><a href="#temas">Temas</a><a href="#artigos">Artigos</a><a href="#guia">Checklist</a><a href="#sobre">Sobre</a></div>
+      </div>
+      <div class="footer-bottom">© 2026 Crédito com Clareza. Todos os direitos reservados.<div class="disclaimer">Aviso: este blog tem finalidade exclusivamente educativa e não é uma instituição financeira, correspondente bancário ou consultoria individual. Não concede, intermedeia nem garante empréstimos. Condições, taxas e aprovação dependem de cada instituição. Nunca faça pagamentos antecipados para liberar um empréstimo sem verificar cuidadosamente a legitimidade da oferta. Consulte fontes oficiais, como o Banco Central do Brasil, e leia o contrato antes de contratar.</div></div>
+    </div>
+  </footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const menuBtn = document.getElementById('menuBtn');
+    const navLinks = document.getElementById('navLinks');
+    menuBtn.addEventListener('click', () => navLinks.classList.toggle('open'));
+    navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => navLinks.classList.remove('open')));
+
+    const filters = document.querySelectorAll('.filter');
+    const articles = document.querySelectorAll('.article');
+    function filterArticles(category) {
+      filters.forEach(btn => btn.classList.toggle('active', btn.dataset.filter === category));
+      articles.forEach(article => article.hidden = category !== 'todos' && article.dataset.category !== category);
+    }
+    filters.forEach(btn => btn.addEventListener('click', () => filterArticles(btn.dataset.filter)));
+    document.querySelectorAll('[data-topic]').forEach(topic => topic.addEventListener('click', () => {
+      const category = topic.dataset.topic;
+      filterArticles(category);
+    }));
+
+    const checks = [...document.querySelectorAll('.check')];
+    const progressBar = document.getElementById('progressBar');
+    const progressLabel = document.getElementById('progressLabel');
+    function updateProgress() {
+      const count = checks.filter(check => check.checked).length;
+      progressBar.style.width = `${count / checks.length * 100}%`;
+      progressLabel.textContent = `${count} de ${checks.length} itens conferidos`;
+    }
+    checks.forEach(check => check.addEventListener('change', updateProgress));
+
+    const toast = document.getElementById('toast');
+    let toastTimer;
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('show'), 3200);
+    }
+    document.getElementById('newsletterForm').addEventListener('submit', event => {
+      event.preventDefault();
+      showToast('Formulário demonstrativo: conecte um serviço de e-mail para receber inscrições.');
+      event.target.reset();
+    });
+    document.querySelectorAll('[data-article]').forEach(link => link.addEventListener('click', () => {
+      const messages = {
+        cet:'CET: compare juros, tarifas, impostos e demais custos da operação. O CET permite uma comparação mais completa entre propostas.',
+        parcela:'Orçamento: some suas despesas fixas e variáveis, considere imprevistos e avalie se a prestação continua cabendo nos meses mais apertados.',
+        golpe:'Segurança: desconfie de cobranças antecipadas para liberar empréstimo. Pesquise a instituição em canais oficiais e nunca compartilhe senhas.',
+        tipos:'Modalidades: cada tipo de crédito tem regras, garantias, custos e riscos diferentes. Leia as condições específicas antes de escolher.',
+        contrato:'Contrato: confira valor liberado, taxa, CET, prazo, parcelas, tarifas, multas e regras de quitação antecipada.',
+        prazo:'Prazo: compare o total que será pago. Uma prestação menor pode significar mais parcelas e um custo final maior.'
+      };
+      showToast(messages[link.dataset.article]);
+    }));
+  </script>
+</body>
+</html>
