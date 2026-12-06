@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#082f35">
+  <meta name="description" content="Inspire-se com destinos incríveis para viajar no verão. Praias, ilhas, cidades e aventuras para sua próxima viagem.">
+  <title>Verano — Seu próximo verão começa aqui</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{--ink:#102f32;--deep:#082f35;--teal:#0c6970;--mint:#dff1e9;--sand:#f7f3e9;--coral:#ff765e;--muted:#6d7c78;--white:#fff;--shadow:0 18px 55px rgba(8,47,53,.13)}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--sand);color:var(--ink);font-family:'DM Sans',sans-serif}a{color:inherit;text-decoration:none}button,input{font:inherit}.container{width:min(1160px,calc(100% - 44px));margin:auto}
+    header{position:absolute;z-index:5;top:0;left:0;width:100%;color:white}.nav{height:88px;display:flex;align-items:center;justify-content:space-between}.logo{font-family:'Playfair Display',serif;font-size:30px;font-weight:800;letter-spacing:-1.5px}.logo span{color:#ffb39f}.nav-links{display:flex;gap:34px;align-items:center;font-size:13px;font-weight:600}.nav-links a{opacity:.9;transition:.2s}.nav-links a:hover{opacity:1;color:#ffb39f}.nav-cta{padding:12px 19px;border:1px solid #ffffff85;border-radius:30px}.menu-btn{display:none;background:none;color:white;border:0;font-size:26px}
+    .hero{min-height:690px;height:88vh;max-height:850px;position:relative;display:flex;align-items:center;color:#fff;background:linear-gradient(90deg,rgba(3,35,39,.76),rgba(3,35,39,.22) 70%),linear-gradient(0deg,rgba(3,35,39,.25),transparent 45%),url('https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=2200&q=90') center/cover}
+    .hero-content{padding-top:50px;max-width:690px}.eyebrow{font-size:11px;letter-spacing:3px;text-transform:uppercase;font-weight:700;color:#ffb39f;display:flex;align-items:center;gap:12px}.eyebrow:before{content:"";width:35px;height:1px;background:currentColor}.hero h1{font-family:'Playfair Display',serif;font-size:clamp(48px,7.5vw,88px);line-height:1.02;letter-spacing:-2.8px;margin:22px 0}.hero h1 em{font-weight:500;color:#ffb39f}.hero p{font-size:16px;line-height:1.8;max-width:490px;color:#e5eeeb;margin-bottom:30px}.primary-btn{display:inline-flex;align-items:center;gap:12px;background:var(--coral);color:#fff;border:0;border-radius:30px;padding:16px 23px;font-weight:700;font-size:13px;cursor:pointer;transition:.25s;box-shadow:0 9px 25px #ff765e44}.primary-btn:hover{transform:translateY(-3px);background:#f1644d}.hero-note{position:absolute;right:max(22px,calc((100% - 1160px)/2));bottom:40px;font-size:11px;letter-spacing:1px;color:#ffffffd1}
+    .intro{padding:95px 0 55px;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:end}.section-kicker{font-size:11px;letter-spacing:2.5px;text-transform:uppercase;color:var(--teal);font-weight:700}.intro h2,.section-heading h2{font:600 clamp(34px,4vw,51px)/1.12 'Playfair Display',serif;letter-spacing:-1.3px;margin:15px 0 0}.intro p{color:var(--muted);line-height:1.9;font-size:14px;margin:0 0 5px;max-width:480px}
+    .filters-wrap{padding:20px 0 26px;display:flex;align-items:center;justify-content:space-between;gap:18px;border-bottom:1px solid #dce3da}.filters{display:flex;gap:9px;flex-wrap:wrap}.filter{border:1px solid #d6dfd8;background:transparent;color:#536763;padding:10px 16px;border-radius:25px;font-size:12px;font-weight:600;cursor:pointer;transition:.2s}.filter.active,.filter:hover{background:var(--deep);border-color:var(--deep);color:white}.search{border:1px solid #d6dfd8;background:#fff;border-radius:25px;padding:11px 15px;display:flex;gap:9px;align-items:center;min-width:225px}.search span{color:#7b8984}.search input{border:0;outline:0;width:100%;font-size:12px;color:var(--ink);background:transparent}
+    .destinations{padding:35px 0 105px}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:25px}.destination-card{background:white;border-radius:17px;overflow:hidden;box-shadow:0 7px 25px #163b3410;transition:transform .3s,box-shadow .3s;position:relative}.destination-card:hover{transform:translateY(-7px);box-shadow:var(--shadow)}.card-image{height:245px;position:relative;overflow:hidden}.card-image img{width:100%;height:100%;object-fit:cover;transition:transform .6s}.destination-card:hover .card-image img{transform:scale(1.06)}.tag{position:absolute;left:17px;top:17px;background:#ffffffeb;border-radius:20px;padding:7px 11px;font-size:10px;font-weight:700;letter-spacing:.5px}.heart{position:absolute;right:15px;top:14px;border:0;border-radius:50%;width:37px;height:37px;background:#ffffffeb;color:#254b49;font-size:19px;cursor:pointer;transition:.2s}.heart.saved{background:var(--coral);color:white}.card-body{padding:21px 21px 22px}.location{font-size:10px;color:var(--teal);letter-spacing:1.5px;text-transform:uppercase;font-weight:700}.card-body h3{font:600 25px 'Playfair Display',serif;margin:8px 0}.card-body p{font-size:12px;line-height:1.7;color:var(--muted);min-height:42px;margin:0 0 17px}.card-bottom{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #edf0eb;padding-top:15px}.best-for{font-size:10px;color:#788781}.details{font-size:11px;color:var(--teal);font-weight:700}.empty{grid-column:1/-1;text-align:center;padding:60px;color:var(--muted)}
+    .inspiration{background:var(--deep);color:white;padding:85px 0;position:relative;overflow:hidden}.inspiration:after{content:"";position:absolute;width:460px;height:460px;border:1px solid #ffffff15;border-radius:50%;right:-130px;top:-180px;box-shadow:0 0 0 55px #ffffff08,0 0 0 110px #ffffff05}.inspiration-inner{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center;position:relative;z-index:1}.inspiration h2{font:600 clamp(34px,4vw,49px)/1.15 'Playfair Display',serif;margin:15px 0}.inspiration p{color:#c5d7d2;line-height:1.9;font-size:13px;max-width:450px}.inspiration .primary-btn{margin-top:13px}.quote-image{height:350px;border-radius:14px;overflow:hidden;position:relative}.quote-image img{width:100%;height:100%;object-fit:cover}.quote-image:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#082f3555,transparent 60%)}
+    .newsletter{padding:90px 0;text-align:center}.newsletter h2{font:600 clamp(32px,4vw,46px) 'Playfair Display',serif;margin:13px 0}.newsletter p{font-size:13px;color:var(--muted);margin:0 auto 25px;max-width:440px;line-height:1.8}.subscribe{display:flex;max-width:430px;margin:auto;background:white;border:1px solid #dce3da;border-radius:35px;padding:5px}.subscribe input{flex:1;min-width:0;border:0;background:transparent;outline:0;padding:0 16px;font-size:12px}.subscribe button{border:0;border-radius:25px;background:var(--deep);color:white;padding:13px 19px;font-size:11px;font-weight:700;cursor:pointer}
+    footer{background:#06272c;color:#d6e2de;padding:27px 0}.footer-inner{display:flex;justify-content:space-between;align-items:center;gap:20px}.footer-logo{font:700 24px 'Playfair Display',serif;color:white}.footer-logo span{color:#ffb39f}.footer-copy{font-size:10px;color:#9bb2ab}.socials{display:flex;gap:17px;font-size:11px}
+    .toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,20px);opacity:0;background:#082f35;color:white;padding:13px 20px;border-radius:30px;font-size:12px;z-index:10;transition:.3s;pointer-events:none}.toast.show{opacity:1;transform:translate(-50%,0)}
+    @media(max-width:850px){.cards{grid-template-columns:repeat(2,1fr)}.intro{gap:30px}.inspiration-inner{gap:35px}.nav-links{gap:18px}}
+    @media(max-width:620px){.container{width:min(100% - 32px,480px)}.nav{height:72px}.nav-links{display:none;position:absolute;top:65px;left:16px;right:16px;background:#082f35;padding:22px;border-radius:14px;flex-direction:column;align-items:stretch;gap:18px}.nav-links.open{display:flex}.nav-cta{text-align:center}.menu-btn{display:block}.hero{height:760px;min-height:650px;max-height:90vh;background-position:58% center}.hero-content{padding-top:35px}.hero h1{font-size:56px}.hero p{font-size:14px}.hero-note{display:none}.intro{padding:70px 0 35px;grid-template-columns:1fr;gap:17px}.intro h2,.section-heading h2{font-size:39px}.filters-wrap{align-items:stretch;flex-direction:column}.search{width:100%}.cards{grid-template-columns:1fr;gap:18px}.card-image{height:245px}.destinations{padding-bottom:70px}.inspiration{padding:65px 0}.inspiration-inner{grid-template-columns:1fr;gap:28px}.quote-image{height:250px}.newsletter{padding:70px 0}.footer-inner{flex-direction:column;text-align:center}.socials{gap:20px}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="logo" href="#">verano<span>.</span></a>
+      <nav class="nav-links" id="navLinks">
+        <a href="#destinos">Destinos</a><a href="#inspiracao">Inspiração</a><a href="#newsletter">Novidades</a>
+        <a class="nav-cta" href="#destinos">Encontrar minha viagem ↗</a>
+      </nav>
+      <button class="menu-btn" id="menuBtn" aria-label="Abrir menu">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-content">
+        <div class="eyebrow">A estação de viver lá fora</div>
+        <h1>O verão pede<br><em>novos destinos.</em></h1>
+        <p>De praias escondidas a cidades cheias de vida: encontre lugares que transformam dias comuns em histórias inesquecíveis.</p>
+        <a class="primary-btn" href="#destinos">Explorar destinos <span>↗</span></a>
+      </div>
+      <div class="hero-note">SOL • MAR • LIBERDADE — EDIÇÃO DE VERÃO</div>
+    </section>
+
+    <section class="container intro" id="destinos">
+      <div>
+        <div class="section-kicker">Seu guia de verão</div>
+        <h2>Tem um lugar no mundo<br>esperando por você.</h2>
+      </div>
+      <p>Preparamos uma seleção de destinos para quem quer sentir o sol, mergulhar em águas cristalinas, provar novos sabores e colecionar momentos. Qual vai ser a sua próxima parada?</p>
+    </section>
+
+    <section class="container destinations">
+      <div class="filters-wrap">
+        <div class="filters" id="filters">
+          <button class="filter active" data-filter="todos">Todos os destinos</button>
+          <button class="filter" data-filter="praia">Praias</button>
+          <button class="filter" data-filter="ilhas">Ilhas</button>
+          <button class="filter" data-filter="cidade">Cidades</button>
+          <button class="filter" data-filter="natureza">Natureza</button>
+        </div>
+        <label class="search"><span>⌕</span><input id="searchInput" type="search" placeholder="Buscar um destino..."></label>
+      </div>
+      <div class="cards" id="cards">
+        <article class="destination-card" data-category="praia" data-name="amalfi italia">
+          <div class="card-image"><img src="https://images.unsplash.com/photo-1533587851505-d119e13fa0d7?auto=format&fit=crop&w=900&q=85" alt="Casas coloridas na costa de Amalfi"><span class="tag">EUROPA</span><button class="heart" aria-label="Salvar destino">♡</button></div>
+          <div class="card-body"><div class="location">Itália · Costa mediterrânea</div><h3>Costa Amalfitana</h3><p>Vilarejos coloridos, mar azul profundo e longos almoços com vista para o Mediterrâneo.</p><div class="card-bottom"><span class="best-for">Ideal para: romance & gastronomia</span><a class="details" href="https://www.italia.it/en/campania" target="_blank" rel="noopener">Descobrir ↗</a></div></div>
+        </article>
+        <article class="destination-card" data-category="ilhas praia" data-name="bali indonesia">
+          <div class="card-image"><img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=900&q=85" alt="Templo e paisagem tropical em Bali"><span class="tag">ÁSIA</span><button class="heart" aria-label="Salvar destino">♡</button></div>
+          <div class="card-body"><div class="location">Indonésia · Sudeste Asiático</div><h3>Bali</h3><p>Templos, arrozais, praias tropicais e cafés charmosos em uma ilha cheia de energia.</p><div class="card-bottom"><span class="best-for">Ideal para: cultura & aventura</span><a class="details" href="https://www.indonesia.travel/" target="_blank" rel="noopener">Descobrir ↗</a></div></div>
+        </article>
+        <article class="destination-card" data-category="ilhas praia" data-name="santorini grecia">
+          <div class="card-image"><img src="https://images.unsplash.com/photo-1570077188670-e3a8d69ac5ff?auto=format&fit=crop&w=900&q=85" alt="Casas brancas de Santorini com vista para o mar"><span class="tag">EUROPA</span><button class="heart" aria-label="Salvar destino">♡</button></div>
+          <div class="card-body"><div class="location">Grécia · Mar Egeu</div><h3>Santorini</h3><p>Casas brancas, pores do sol dourados e pequenas praias vulcânicas de águas transparentes.</p><div class="card-bottom"><span class="best-for">Ideal para: paisagens & descanso</span><a class="details" href="https://www.visitgreece.gr/" target="_blank" rel="noopener">Descobrir ↗</a></div></div>
+        </article>
+        <article class="destination-card" data-category="praia natureza" data-name="fernando noronha brasil">
+          <div class="card-image"><img src="https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&w=900&q=85" alt="Praia tropical de águas azuis"><span class="tag">BRASIL</span><button class="heart" aria-label="Salvar destino">♡</button></div>
+          <div class="card-body"><div class="location">Brasil · Pernambuco</div><h3>Fernando de Noronha</h3><p>Mar em tons impossíveis de azul, trilhas com vistas incríveis e natureza preservada.</p><div class="card-bottom"><span class="best-for">Ideal para: mergulho & natureza</span><a class="details" href="https://www.noronha.pe.gov.br/" target="_blank" rel="noopener">Descobrir ↗</a></div></div>
+        </article>
+        <article class="destination-card" data-category="cidade praia" data-name="rio de janeiro brasil">
+          <div class="card-image"><img src="https://images.unsplash.com/photo-1483729558449-99ef09a8c325?auto=format&fit=crop&w=900&q=85" alt="Vista aérea do Rio de Janeiro e suas montanhas"><span class="tag">BRASIL</span><button class="heart" aria-label="Salvar destino">♡</button></div>
+          <div class="card-body"><div class="location">Brasil · Rio de Janeiro</div><h3>Rio de Janeiro</h3><p>Praias urbanas, trilhas, música e uma paisagem que mistura cidade e montanhas.</p><div class="card-bottom"><span class="best-for">Ideal para: energia & diversão</span><a class="details" href="https://riotur.rio/" target="_blank" rel="noopener">Descobrir ↗</a></div></div>
+        </article>
+        <article class="destination-card" data-category="natureza praia" data-name="phuket tailandia">
+          <div class="card-image"><img src="https://images.unsplash.com/photo-1530789253388-582c481c54b0?auto=format&fit=crop&w=900&q=85" alt="Baía tropical cercada por montanhas verdes"><span class="tag">ÁSIA</span><button class="heart" aria-label="Salvar destino">♡</button></div>
+          <div class="card-body"><div class="location">Tailândia · Mar de Andaman</div><h3>Phuket & arredores</h3><p>Ilhas cinematográficas, passeios de barco, mercados noturnos e praias para todos os estilos.</p><div class="card-bottom"><span class="best-for">Ideal para: passeios & mar</span><a class="details" href="https://www.tourismthailand.org/" target="_blank" rel="noopener">Descobrir ↗</a></div></div>
+        </article>
+        <article class="destination-card" data-category="cidade" data-name="lisboa portugal">
+          <div class="card-image"><img src="https://images.unsplash.com/photo-1555881400-74d7acaacd8b?auto=format&fit=crop&w=900&q=85" alt="Ruas históricas de Lisboa"><span class="tag">EUROPA</span><button class="heart" aria-label="Salvar destino">♡</button></div>
+          <div class="card-body"><div class="location">Portugal · Península Ibérica</div><h3>Lisboa</h3><p>Ruelas charmosas, miradouros, gastronomia e dias longos para explorar sem pressa.</p><div class="card-bottom"><span class="best-for">Ideal para: cultura & passeios</span><a class="details" href="https://www.visitlisboa.com/" target="_blank" rel="noopener">Descobrir ↗</a></div></div>
+        </article>
+        <article class="destination-card" data-category="natureza" data-name="interlaken suica">
+          <div class="card-image"><img src="https://images.unsplash.com/photo-1531366936337-7c912a4589a7?auto=format&fit=crop&w=900&q=85" alt="Montanhas alpinas e lago de águas azuis"><span class="tag">EUROPA</span><button class="heart" aria-label="Salvar destino">♡</button></div>
+          <div class="card-body"><div class="location">Suíça · Alpes</div><h3>Interlaken</h3><p>Lagos cristalinos, montanhas monumentais e trilhas para respirar fundo e se aventurar.</p><div class="card-bottom"><span class="best-for">Ideal para: aventura & montanhas</span><a class="details" href="https://www.myswitzerland.com/" target="_blank" rel="noopener">Descobrir ↗</a></div></div>
+        </article>
+        <article class="destination-card" data-category="ilhas praia" data-name="maldivas">
+          <div class="card-image"><img src="https://images.unsplash.com/photo-1514282401047-d79a71a590e8?auto=format&fit=crop&w=900&q=85" alt="Bang alôs sobre o mar nas Maldivas"><span class="tag">OCEANO ÍNDICO</span><button class="heart" aria-label="Salvar destino">♡</button></div>
+          <div class="card-body"><div class="location">Maldivas · Oceano Índico</div><h3>Maldivas</h3><p>Água cristalina, recifes coloridos e bangalôs sobre o mar para dias de puro descanso.</p><div class="card-bottom"><span class="best-for">Ideal para: relaxar & mergulhar</span><a class="details" href="https://visitmaldives.com/" target="_blank" rel="noopener">Descobrir ↗</a></div></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="inspiration" id="inspiracao">
+      <div class="container inspiration-inner">
+        <div>
+          <div class="section-kicker" style="color:#ffb39f">Mais do que uma viagem</div>
+          <h2>Vá atrás de lugares<br>que fazem você sentir.</h2>
+          <p>Às vezes, tudo o que a gente precisa é trocar a paisagem, caminhar por uma rua desconhecida e ver o sol se pôr em um lugar novo. O destino perfeito é aquele que combina com a sua vontade de viver.</p>
+          <a class="primary-btn" href="#newsletter">Quero mais inspiração <span>↗</span></a>
+        </div>
+        <div class="quote-image"><img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1100&q=85" alt="Pessoa contemplando uma paisagem de montanhas ao pôr do sol"></div>
+      </div>
+    </section>
+
+    <section class="newsletter" id="newsletter">
+      <div class="container">
+        <div class="section-kicker">Cartas de viagem</div>
+        <h2>Inspiração direto na sua caixa de entrada.</h2>
+        <p>Receba ideias de destinos, roteiros e dicas para planejar seu próximo verão.</p>
+        <form class="subscribe" id="subscribeForm"><input type="email" id="email" placeholder="Seu melhor e-mail" aria-label="Seu e-mail" required><button type="submit">Quero receber ↗</button></form>
+      </div>
+    </section>
+  </main>
+  <footer><div class="container footer-inner"><a class="footer-logo" href="#">verano<span>.</span></a><div class="footer-copy">© 2026 Verano. Feito para quem ama descobrir o mundo.</div><div class="socials"><a href="#destinos">Destinos</a><a href="#inspiracao">Sobre</a><a href="#newsletter">Contato</a></div></div></footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const filters = document.querySelectorAll('.filter');
+    const cards = [...document.querySelectorAll('.destination-card')];
+    const searchInput = document.getElementById('searchInput');
+    let activeFilter = 'todos';
+
+    function updateCards(){
+      const term = searchInput.value.trim().toLocaleLowerCase('pt-BR');
+      let visible = 0;
+      cards.forEach(card => {
+        const categories = card.dataset.category.split(' ');
+        const matchesFilter = activeFilter === 'todos' || categories.includes(activeFilter);
+        const matchesSearch = card.dataset.name.includes(term) || card.innerText.toLocaleLowerCase('pt-BR').includes(term);
+        const show = matchesFilter && matchesSearch;
+        card.hidden = !show;
+        if(show) visible++;
+      });
+      let empty = document.querySelector('.empty');
+      if(!visible && !empty){
+        empty = document.createElement('div'); empty.className='empty'; empty.textContent='Não encontramos esse destino. Tente outra busca ✨';
+        document.getElementById('cards').appendChild(empty);
+      } else if(visible && empty){ empty.remove(); }
+    }
+    filters.forEach(button => button.addEventListener('click', () => {
+      filters.forEach(item => item.classList.remove('active'));
+      button.classList.add('active'); activeFilter = button.dataset.filter; updateCards();
+    }));
+    searchInput.addEventListener('input', updateCards);
+
+    function showToast(message){
+      const toast = document.getElementById('toast');
+      toast.textContent = message; toast.classList.add('show');
+      clearTimeout(window.toastTimer);
+      window.toastTimer = setTimeout(() => toast.classList.remove('show'), 2600);
+    }
+    document.querySelectorAll('.heart').forEach(button => button.addEventListener('click', () => {
+      button.classList.toggle('saved');
+      const saved = button.classList.contains('saved');
+      button.textContent = saved ? '♥' : '♡';
+      showToast(saved ? 'Destino salvo nos seus favoritos!' : 'Destino removido dos favoritos.');
+    }));
+
+    document.getElementById('subscribeForm').addEventListener('submit', event => {
+      event.preventDefault();
+      const email = document.getElementById('email').value;
+      showToast('Obrigado! Seu e-mail foi adicionado à demonstração.');
+      event.target.reset();
+    });
+    document.getElementById('menuBtn').addEventListener('click', () => {
+      document.getElementById('navLinks').classList.toggle('open');
+    });
+    document.querySelectorAll('.nav-links a').forEach(link => link.addEventListener('click', () => {
+      document.getElementById('navLinks').classList.remove('open');
+    }));
+  </script>
+</body>
+</html>
