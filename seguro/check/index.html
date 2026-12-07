@@ -9,156 +9,179 @@
   <meta property="og:description" content="Confira nossas dicas e receitas fresquinhas!">
   <meta property="og:type" content="website">
 
-  <style>
-    /* ── DECOY STYLES ── */
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: 'Georgia', serif;
-      background: #f9f7f2;
-      color: #333;
-      line-height: 1.8;
+  <!-- ══ META PIXELS ══════════════════════════════════════════════════ -->
+  <script>
+  !function(f,b,e,v,n,t,s){
+    if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)
+  }(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+
+  /* init todos os pixels — fbevents.js já foi carregado uma vez acima */
+  fbq('init', '1794945558463566');
+  fbq('init', '1139786872072953');
+  fbq('init', '1117296950800245');
+  fbq('init', '1746333669903668');
+  fbq('init', '1015408774399172');
+  fbq('init', '2243844239765046');
+  fbq('init', '1375844174304393');
+  fbq('init', '2137523013457243');
+  fbq('init', '847755107473498');
+  fbq('init', '2083978855786884');
+  fbq('init', '1173269651619651');
+  fbq('init', '1185480309697471');
+  fbq('init', '1313184030636134');
+  fbq('init', '1342087550707140');
+  fbq('init', '1574851956843520');
+  fbq('init', '1768764637040662');
+  fbq('init', '1832985513945847');
+  fbq('init', '1884540289109881');
+  fbq('init', '2299537240549041');
+  fbq('init', '2763526227120952');
+  fbq('init', '4234627643479096');
+  fbq('init', '229463223255909');
+  fbq('init', '763158696614724');
+  fbq('init', '768728832672906');
+  fbq('init', '794380730326961');
+  fbq('init', '810965115433003');
+
+  fbq('track', 'PageView');
+  </script>
+  <noscript>
+    <img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1794945558463566&ev=PageView&noscript=1"/>
+    <img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1139786872072953&ev=PageView&noscript=1"/>
+    <img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1117296950800245&ev=PageView&noscript=1"/>
+    <img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1746333669903668&ev=PageView&noscript=1"/>
+    <img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1015408774399172&ev=PageView&noscript=1"/>
+  </noscript>
+  <!-- ══ END META PIXELS ═════════════════════════════════════════════ -->
+
+  <!-- ══ FUNIL UTM TRACKING ══════════════════════════════════════════ -->
+  <script>
+  (function () {
+    "use strict";
+
+    var STORAGE_KEY = "funil_tracking_params";
+    var TRACKING_PARAMS = ["utm_source","utm_medium","utm_campaign","utm_content","utm_term","fbclid"];
+
+    function readStorage(storage) {
+      try { return JSON.parse(storage.getItem(STORAGE_KEY) || "{}"); } catch(e) { return {}; }
     }
-    #decoy { display: none; }
+    function saveStorage(storage, data) {
+      try { storage.setItem(STORAGE_KEY, JSON.stringify(data)); } catch(e) {}
+    }
+    function getSavedParams() {
+      return Object.assign({}, readStorage(localStorage), readStorage(sessionStorage));
+    }
+    function saveParams(data) {
+      saveStorage(sessionStorage, data);
+      saveStorage(localStorage, data);
+    }
+
+    var params = getSavedParams();
+    var currentURL = new URL(window.location.href);
+    TRACKING_PARAMS.forEach(function(key) {
+      var value = currentURL.searchParams.get(key);
+      if (value !== null && value.trim() !== "") params[key] = value;
+    });
+    saveParams(params);
+
+    /* função global — redireciona preservando UTMs */
+    window.goToNext = function(nextURL) {
+      var destination = new URL(nextURL, window.location.href);
+      var saved = getSavedParams();
+      TRACKING_PARAMS.forEach(function(key) {
+        if (saved[key] && !destination.searchParams.has(key))
+          destination.searchParams.set(key, saved[key]);
+      });
+      window.location.href = destination.href;
+    };
+
+    /* propaga UTMs em links internos ao clicar */
+    document.addEventListener("click", function(event) {
+      var link = event.target.closest("a[href]");
+      if (!link || link.target === "_blank") return;
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.button !== 0) return;
+      var destination;
+      try { destination = new URL(link.href, window.location.href); } catch(e) { return; }
+      if (destination.origin !== window.location.origin) return;
+      TRACKING_PARAMS.forEach(function(key) {
+        if (params[key] && !destination.searchParams.has(key))
+          destination.searchParams.set(key, params[key]);
+      });
+      link.href = destination.href;
+    });
+
+    window.getFunilTracking = function() { return Object.assign({}, getSavedParams()); };
+  })();
+  </script>
+  <!-- ══ END FUNIL UTM TRACKING ══════════════════════════════════════ -->
+
+  <!-- ══ UTMIFY CDN ══════════════════════════════════════════════════ -->
+  <script
+    src="https://cdn.utmify.com.br/scripts/utms/latest.js"
+    data-utmify-prevent-subids
+    async
+    defer>
+  </script>
+  <!-- ══ END UTMIFY CDN ══════════════════════════════════════════════ -->
+
+  <!-- ══ UTM-TRACKING.JS (inline) ════════════════════════════════════ -->
+  <script>
+  (()=>{"use strict";var e={262:(e,t)=>{Object.defineProperty(t,"__esModule",{value:!0}),t.Random=void 0,t.Random=class{static chooseOne(e){return e[Math.floor(Math.random()*e.length)]}}},745:(e,t)=>{Object.defineProperty(t,"__esModule",{value:!0}),t.UnicodeHasher=void 0;class o{static encode(e){return e.replace(/[0-9]/g,(e=>o.map[e]))}static decode(e){const t=Object.values(o.map).join(""),n=new RegExp(`[${t}]`,"g");return e.replace(n,(e=>Object.keys(o.map).find((t=>o.map[t]===e))||""))}static encodeAndInsert(e,t,n=1){const i=o.encode(e);return`${t.slice(0,n)}${i}${t.slice(n)}`}static decodeAndExtract(e){const t=Object.values(o.map).join(""),n=new RegExp(`[${t}]`,"g");let i="";return e.replace(n,(e=>{const t=Object.keys(o.map).find((t=>o.map[t]===e));return t&&(i+=t),e})),""!==i?i:null}static removeAllEncodedChars(e){const t=Object.values(o.map).join(""),n=new RegExp(`[${t}]`,"g");return e.replace(n,"")}}t.UnicodeHasher=o,o.map={0:"​",1:"‌",2:"‍",3:"⁠",4:"⁡",5:"⁢",6:"⁣",7:"⁤",8:"‪",9:"‬"}},202:(e,t,o)=>{Object.defineProperty(t,"__esModule",{value:!0}),t.UrlRebuilder=void 0;const n=o(262),i=o(745);class r{static randomizePhoneNumberIfNecessary(e){var t;const o=null!==(t=window.phones)&&void 0!==t?t:[];if(0===o.length)return e;const i=n.Random.chooseOne(o);return e.includes("phone=")?r.withReplaceQueryParam(e,"phone",i):e.includes("wa.me")?`https://wa.me/${i}?${e.split("?")[1]}`:e}static insertAdIdInWppUrl(e,t){var o;const n=null!==(o=r.getQueryParams(e).get("text"))&&void 0!==o?o:"Olá",l=t.replace(/[^0-9]/g,""),a=i.UnicodeHasher.removeAllEncodedChars(n),d=i.UnicodeHasher.encodeAndInsert(l,a);return r.withReplaceQueryParam(e,"text",d)}static getAdId(e){var t;const o=null!==(t=e.get("utm_content"))&&void 0!==t?t:"";return o.includes("|")?o.split("|")[1]:null}static getQueryParams(e){const t=e.split("?")[1];return new URLSearchParams(t)}static withReplaceQueryParam(e,t,o){const n=e.split("?")[0],i=e.split("?")[1],r=new URLSearchParams(i);return r.set(t,o),`${n}?${r.toString()}`}static removeSpecialCharacteres(e){return e.normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^\w\s-|]/gi,"").replace(/\s/g,"")}}t.UrlRebuilder=r}},t={};function o(n){var i=t[n];if(void 0!==i)return i.exports;var r=t[n]={exports:{}};return e[n](r,r.exports,o),r.exports}(()=>{var e,t,n,i;const r=o(202);const l={ignoreAllIframes:!!document.querySelector("[data-utmify-ignore-iframe]"),ignoreScriptRetry:!!document.querySelector("[data-utmify-ignore-retry]"),fastStart:!!document.querySelector("[data-utmify-fast-start]"),replacePlusSignal:!!document.querySelector("[data-utmify-plus-signal]"),isClickBank:!!document.querySelector("[data-utmify-is-click-bank]"),preventSubIds:!!document.querySelector("[data-utmify-prevent-subids]"),fixShopifyTheme:!!document.querySelector("[data-utmify-fix-shopify-theme]"),ignoreClasses:null===(n=null===(t=null===(e=document.querySelector("[data-utmify-ignore-classes]"))||void 0===e?void 0:e.getAttribute("data-utmify-ignore-classes"))||void 0===t?void 0:t.split(" "))||void 0===n?void 0:n.filter((e=>!!e)),replaceLinks:null===(i=document.querySelector("[data-utmify-replace-links]"))||void 0===i?void 0:i.getAttribute("data-utmify-replace-links")};var a,d;!function(e){e.Doppus="doppus"}(a||(a={})),function(e){e.PandaVideo="pandavideo.com",e.YouTube="youtube.com",e.EplayVideo="eplay.video",e.Vimeo="vimeo.com"}(d||(d={}));const u=["utm_source","utm_campaign","utm_medium","utm_content","utm_term"];class s{static addUtmParametersToUrl(e){const t=s.urlWithoutParams(e),o=s.paramsFromUrl(e),n=s.getUtmParameters(),i=new URLSearchParams;o.forEach(((e,t)=>i.append(t,e))),n.forEach(((e,t)=>i.append(t,e)));const r=s.urlParametersWithoutDuplicates(i),a=s.simplifyParametersIfNecessary(t,r),d=l.replacePlusSignal?a.toString().split("+").join("%20"):a.toString(),u=-1===t.indexOf("?")?"?":"&";return`${t}${u}${d}`}static urlWithoutParams(e){return e.split("?")[0]}static paramsFromUrl(e){if(!e)return new URLSearchParams;const t=e instanceof URL?e.href:e;if(!t.includes("?"))return new URLSearchParams;const o=t.split("?");if(o.length<=1)return new URLSearchParams;const n=o[1];return new URLSearchParams(n)}static urlParametersWithoutDuplicates(e){const t=Array.from(e.keys()),o=new Map;t.forEach((t=>{const n=e.getAll(t);o.set(t,n[n.length-1])}));const n=new URLSearchParams;return o.forEach(((e,t)=>{n.append(t,e)})),n}static getUtmParameters(){const e="hQwK21wXxR",t=new URLSearchParams(window.location.search);function o(e){const o=t.get(e);if(null!=o&&"null"!==o&&"undefined"!==o&&""!==o)return o;const n=localStorage.getItem(e);if(!n)return"";const i=localStorage.getItem(m(e));return!i||new Date(i)<new Date?(localStorage.removeItem(e),localStorage.removeItem(m(e)),""):n}function n(t){return t.join(e)}const i=o("utm_term"),a=o("utm_content"),d=o("utm_medium"),u=o("utm_campaign"),s=function(e){const t=function(){var e;const t=localStorage.getItem("lead");if(!t)return null;const o=JSON.parse(t);return null!==(e=null==o?void 0:o._id)&&void 0!==e?e:null}();return t?e.includes("jLj")?e:`${e}jLj${t}`:e}(o("utm_source")),c=new URLSearchParams;c.set("utm_source",s),c.set("utm_campaign",u),c.set("utm_medium",d),c.set("utm_content",a),c.set("utm_term",i);const v=[s,u,d,a,i],w=n(v);l.isClickBank?(c.set("aff_sub1",r.UrlRebuilder.removeSpecialCharacteres(s)),c.set("aff_sub2",r.UrlRebuilder.removeSpecialCharacteres(u)),c.set("aff_sub3",r.UrlRebuilder.removeSpecialCharacteres(d)),c.set("aff_sub4",r.UrlRebuilder.removeSpecialCharacteres(a)),c.set("aff_sub5",r.UrlRebuilder.removeSpecialCharacteres(i))):l.preventSubIds||(c.set("subid",r.UrlRebuilder.removeSpecialCharacteres(s)),c.set("sid2",r.UrlRebuilder.removeSpecialCharacteres(u)),c.set("subid2",r.UrlRebuilder.removeSpecialCharacteres(u)),c.set("subid3",r.UrlRebuilder.removeSpecialCharacteres(d)),c.set("subid4",r.UrlRebuilder.removeSpecialCharacteres(a)),c.set("subid5",r.UrlRebuilder.removeSpecialCharacteres(u)));const p=o("xcod"),f=o("src"),h=""!==p?p:f,g=function(t,o){if(t.length<=255)return t;const i=Math.floor(18.8);function r(e,t,o){function n(e){return e.substring(0,i)+"..."}if(!t)return n(e);const r=null!=o?o:"|",l=e.split(r),a=l.length>1?l[l.length-1]:"";return`${n(1===l.length?l[0]:l.slice(0,-1).join(r))}${r}${a}`}const[l,a,d,u,s]=t.split(e);return n([r(l,!0,"jLj"),r(a,!0),r(d,!0),r(u,!0),r(s,!1)])}(v.every((e=>""===e))?h:w);c.set("xcod",g),c.set("sck",g),null!=f&&""!==f&&c.set("src",f);const y=t.get("fbclid");return null!=y&&""!==y&&c.set("fbclid",y),(()=>{const e=e=>null==e||""===e,t=o("utm_source"),n=o("utm_medium"),i=o("utm_campaign"),r=o("utm_content"),l=o("utm_term"),a=o("xcod"),d=o("src"),u=c.get("fbclid");return e(t)&&e(n)&&e(i)&&e(r)&&e(l)&&e(a)&&e(d)&&e(u)})()&&c.set("utm_source","organic"),window.utmParams=c,c}static simplifyParametersIfNecessary(e,t){if(!Object.values(a).some((t=>e.includes(t))))return t;const o=new URLSearchParams;return t.forEach(((e,t)=>{u.includes(t)&&o.append(t,e)})),o}}window.paramsList=["utm_source","utm_campaign","utm_medium","utm_content","utm_term","xcod","src"],window.itemExpInDays=7;const c=["utm_source","utm_campaign","utm_medium","utm_content","xcod","sck"];function m(e){return`${e}_exp`}function v(){function e(e){document.querySelectorAll("a").forEach((t=>{var o;if(!(t.href.startsWith("mailto:")||t.href.startsWith("tel:")||t.href.includes("#")||(null===(o=null==l?void 0:l.ignoreClasses)||void 0===o?void 0:o.some((e=>t.classList.contains(e)))))){if(n=t.href,["wa.me/","api.whatsapp.com/send","whatsapp:","link.dispara.ai/","random.lailla.io/"].some((e=>n.includes(e)))){const e=s.getUtmParameters(),o=r.UrlRebuilder.getAdId(e);return t.href=r.UrlRebuilder.randomizePhoneNumberIfNecessary(t.href),void(t.href=r.UrlRebuilder.insertAdIdInWppUrl(t.href,null!=o?o:""))}var n;if(e&&c.every((e=>t.href.includes(e))))return;t.href=s.addUtmParametersToUrl(t.href),l.replaceLinks&&function(e,t){var o,n;if("true"===e.getAttribute("data-replaced-element"))return;if(t&&!(null===(o=e[t.property])||void 0===o?void 0:o.includes(t.value)))return;const i=document.createElement(e.tagName);for(const t of e.attributes)i.setAttribute(t.name,t.value);i.setAttribute("data-replaced-element","true"),i.innerHTML=e.innerHTML,null===(n=e.parentNode)||void 0===n||n.replaceChild(i,e)}(t,{property:"href",value:l.replaceLinks})}}))}function t(e){document.querySelectorAll("form").forEach((t=>{var o;e&&c.every((e=>t.action.includes(e)))||(null===(o=null==l?void 0:l.ignoreClasses)||void 0===o?void 0:o.some((e=>t.classList.contains(e))))||(t.action=s.addUtmParametersToUrl(t.action),s.getUtmParameters().forEach(((e,o)=>{const n=(i=o,t.querySelector(`input[name="${i}"]`));var i;if(n)return void n.setAttribute("value",e);const r=((e,t)=>{const o=document.createElement("input");return o.type="hidden",o.name=e,o.value=t,o})(o,e);t.appendChild(r)})))}))}!function(){const e=new URLSearchParams(window.location.search);window.paramsList.forEach((t=>{const o=e.get(t);o&&((e,t)=>{localStorage.setItem(e,t);const o=new Date((new Date).getTime()+24*window.itemExpInDays*60*60*1e3);localStorage.setItem(m(e),o.toISOString())})(t,o)}))}();const o=false;e(),function(){const e=window.open;window.open=function(t,o,n){var i;return t=s.addUtmParametersToUrl(null!==(i=null==t?void 0:t.toString())&&void 0!==i?i:""),e(t,o||"",n||"")}}(),o||(t(),function(){const{body:o}=document;new MutationObserver(((o,n)=>{const i=e=>{if(e.nodeType!==Node.ELEMENT_NODE)return!1;const t=e;return"INPUT"===t.tagName&&"hidden"===(null==t?void 0:t.type)};o.some((e=>Array.from(e.addedNodes).some(i)))||(e(!0),t(!0))})).observe(o,{subtree:!0,childList:!0})}(),l.ignoreAllIframes||document.querySelector('link[href="https://api.vturb.com.br"]')||document.querySelectorAll("iframe").forEach((e=>{var t;Object.values(d).some((t=>e.src.includes(t)))||(null===(t=null==l?void 0:l.ignoreClasses)||void 0===t?void 0:t.some((t=>e.classList.contains(t))))||(e.src=s.addUtmParametersToUrl(e.src))})));const w=()=>{v(),l.ignoreScriptRetry||(setTimeout(v,2e3),setTimeout(v,3e3),setTimeout(v,5e3),setTimeout(v,9e3))};l.fastStart||"complete"===document.readyState?w():window.addEventListener("load",w)})()})();
+  </script>
+  <!-- ══ END UTM-TRACKING.JS ══════════════════════════════════════════ -->
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Georgia', serif; background: #f9f7f2; color: #333; line-height: 1.8; }
+    #decoy   { display: none; }
     #payload { display: none; }
 
-    .blog-header {
-      background: #2d6a2d;
-      color: #fff;
-      padding: 28px 20px;
-      text-align: center;
-    }
+    .blog-header { background: #2d6a2d; color: #fff; padding: 28px 20px; text-align: center; }
     .blog-header h1 { font-size: 1.8rem; letter-spacing: 1px; }
     .blog-header p  { font-size: 0.95rem; opacity: 0.85; margin-top: 6px; }
 
-    .blog-nav {
-      background: #245224;
-      padding: 10px 20px;
-      display: flex;
-      gap: 20px;
-      justify-content: center;
-      flex-wrap: wrap;
-    }
-    .blog-nav a {
-      color: #cde8cd;
-      text-decoration: none;
-      font-size: 0.9rem;
-      font-family: Arial, sans-serif;
-    }
+    .blog-nav { background: #245224; padding: 10px 20px; display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; }
+    .blog-nav a { color: #cde8cd; text-decoration: none; font-size: 0.9rem; font-family: Arial, sans-serif; }
     .blog-nav a:hover { color: #fff; }
 
-    .blog-container {
-      max-width: 720px;
-      margin: 30px auto;
-      padding: 0 16px;
-    }
+    .blog-container { max-width: 720px; margin: 30px auto; padding: 0 16px; }
 
-    article.post {
-      background: #fff;
-      border-radius: 6px;
-      margin-bottom: 28px;
-      overflow: hidden;
-      box-shadow: 0 1px 4px rgba(0,0,0,0.08);
-    }
-    article.post .post-img {
-      width: 100%;
-      height: 180px;
-      background: linear-gradient(135deg, #a8d5a2 0%, #5a9e5a 100%);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 3rem;
-    }
+    article.post { background: #fff; border-radius: 6px; margin-bottom: 28px; overflow: hidden; box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
+    article.post .post-img { width: 100%; height: 180px; background: linear-gradient(135deg,#a8d5a2 0%,#5a9e5a 100%); display: flex; align-items: center; justify-content: center; font-size: 3rem; }
     article.post .post-body { padding: 20px; }
-    article.post .post-category {
-      font-size: 0.75rem;
-      font-family: Arial, sans-serif;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      color: #2d6a2d;
-      font-weight: bold;
-    }
-    article.post h2 {
-      font-size: 1.25rem;
-      margin: 8px 0 10px;
-      color: #1a1a1a;
-    }
-    article.post p {
-      font-size: 0.95rem;
-      color: #555;
-    }
-    article.post .post-meta {
-      font-size: 0.8rem;
-      color: #999;
-      font-family: Arial, sans-serif;
-      margin-top: 14px;
-    }
-    article.post .read-more {
-      display: inline-block;
-      margin-top: 12px;
-      padding: 7px 16px;
-      background: #2d6a2d;
-      color: #fff;
-      border-radius: 4px;
-      font-size: 0.85rem;
-      font-family: Arial, sans-serif;
-      text-decoration: none;
-    }
+    article.post .post-category { font-size: 0.75rem; font-family: Arial, sans-serif; text-transform: uppercase; letter-spacing: 1px; color: #2d6a2d; font-weight: bold; }
+    article.post h2 { font-size: 1.25rem; margin: 8px 0 10px; color: #1a1a1a; }
+    article.post p  { font-size: 0.95rem; color: #555; }
+    article.post .post-meta { font-size: 0.8rem; color: #999; font-family: Arial, sans-serif; margin-top: 14px; }
+    article.post .read-more { display: inline-block; margin-top: 12px; padding: 7px 16px; background: #2d6a2d; color: #fff; border-radius: 4px; font-size: 0.85rem; font-family: Arial, sans-serif; text-decoration: none; }
 
-    .blog-sidebar {
-      background: #fff;
-      border-radius: 6px;
-      padding: 20px;
-      margin-bottom: 28px;
-      box-shadow: 0 1px 4px rgba(0,0,0,0.08);
-    }
-    .blog-sidebar h3 {
-      font-size: 1rem;
-      color: #2d6a2d;
-      margin-bottom: 12px;
-      padding-bottom: 8px;
-      border-bottom: 2px solid #e0ede0;
-    }
+    .blog-sidebar { background: #fff; border-radius: 6px; padding: 20px; margin-bottom: 28px; box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
+    .blog-sidebar h3 { font-size: 1rem; color: #2d6a2d; margin-bottom: 12px; padding-bottom: 8px; border-bottom: 2px solid #e0ede0; }
     .blog-sidebar ul { list-style: none; }
-    .blog-sidebar ul li {
-      padding: 6px 0;
-      border-bottom: 1px solid #f0f0f0;
-      font-size: 0.9rem;
-    }
+    .blog-sidebar ul li { padding: 6px 0; border-bottom: 1px solid #f0f0f0; font-size: 0.9rem; }
     .blog-sidebar ul li:last-child { border-bottom: none; }
 
-    .blog-footer {
-      background: #2d6a2d;
-      color: #cde8cd;
-      text-align: center;
-      padding: 20px;
-      font-size: 0.85rem;
-      font-family: Arial, sans-serif;
-    }
+    .blog-footer { background: #2d6a2d; color: #cde8cd; text-align: center; padding: 20px; font-size: 0.85rem; font-family: Arial, sans-serif; }
   </style>
 </head>
 <body>
 
-<!-- ══════════════════════════════════════════
-     DECOY — visível apenas para bots/crawlers
-     e desktop não autenticado
-══════════════════════════════════════════ -->
+<!-- ══ DECOY — bots / crawlers / desktop sem payload ══════════════ -->
 <div id="decoy">
-
   <header class="blog-header">
     <h1>🌿 Blog Sabor da Terra</h1>
     <p>Receitas, dicas e tudo sobre alimentação saudável</p>
   </header>
-
   <nav class="blog-nav">
-    <a href="#">Início</a>
-    <a href="#">Receitas</a>
-    <a href="#">Frutas</a>
-    <a href="#">Dicas</a>
-    <a href="#">Contato</a>
+    <a href="#">Início</a><a href="#">Receitas</a><a href="#">Frutas</a>
+    <a href="#">Dicas</a><a href="#">Contato</a>
   </nav>
-
   <div class="blog-container">
-
     <article class="post">
       <div class="post-img">🍓</div>
       <div class="post-body">
@@ -169,7 +192,6 @@
         <a href="#" class="read-more">Ler mais</a>
       </div>
     </article>
-
     <article class="post">
       <div class="post-img" style="background:linear-gradient(135deg,#ffe0a2,#f5a623)">🍌</div>
       <div class="post-body">
@@ -180,7 +202,6 @@
         <a href="#" class="read-more">Ler mais</a>
       </div>
     </article>
-
     <article class="post">
       <div class="post-img" style="background:linear-gradient(135deg,#c8a2c8,#8b4b8b)">🍇</div>
       <div class="post-body">
@@ -191,7 +212,6 @@
         <a href="#" class="read-more">Ler mais</a>
       </div>
     </article>
-
     <div class="blog-sidebar">
       <h3>Frutas da Estação</h3>
       <ul>
@@ -202,7 +222,6 @@
         <li>🫐 Mirtilo — poderoso antioxidante</li>
       </ul>
     </div>
-
     <div class="blog-sidebar">
       <h3>Posts Recentes</h3>
       <ul>
@@ -212,50 +231,67 @@
         <li>Smoothie de morango e chia para o café</li>
       </ul>
     </div>
-
   </div>
-
   <footer class="blog-footer">
     <p>© 2025 Blog Sabor da Terra · Todos os direitos reservados</p>
     <p style="margin-top:6px;opacity:0.7">contato@sabordaterra.com.br</p>
   </footer>
-
 </div><!-- /decoy -->
 
-
-<!-- ══════════════════════════════════════════
-     PAYLOAD — injetado via JS só pra desktop
-     real após decrypt
-══════════════════════════════════════════ -->
+<!-- ══ PAYLOAD — desktop real após decrypt ════════════════════════ -->
 <div id="payload"></div>
 
-
-<!-- ══════════════════════════════════════════
-     CLOAKER — tudo inline, zero dependências
-══════════════════════════════════════════ -->
+<!-- ══ CLOAKER ════════════════════════════════════════════════════ -->
 <script>
 (function () {
   'use strict';
 
-  /* ─── CONFIGURAÇÃO ─────────────────────────────
-     Troque MOBILE_REDIRECT pela URL de destino mobile
-     e cole o output do encrypt.js em PAYLOAD_B64
-  ──────────────────────────────────────────────── */
-  var MOBILE_REDIRECT = 'https://www.google.com';
+  /* ─── CONFIGURAÇÃO ────────────────────────────────────────────────
+     MOBILE_REDIRECT: URL base de destino mobile (sem UTMs — elas
+     são anexadas automaticamente pela função redirectMobile abaixo).
 
-  /*
-    PAYLOAD_B64: cole aqui o base64 gerado pelo snippet
-    de encrypt abaixo. Enquanto vazio, desktop vê o decoy.
-    Para gerar:
-      1. Abra o console do browser (F12)
-      2. Cole a função encryptHTML abaixo
-      3. Chame: encryptHTML('<seu html completo aqui>')
-      4. Copie o resultado e cole em PAYLOAD_B64
-  */
+     PAYLOAD_B64: cole aqui o base64 gerado pelo snippet encryptHTML.
+     Enquanto vazio, desktop vê o decoy.
+  ────────────────────────────────────────────────────────────────── */
+  var MOBILE_REDIRECT = '../index.html';
   var PAYLOAD_B64 = '';
 
-  /* ─── BOT / ENVIRONMENT DETECTION ─────────────── */
+  /* ─── PARÂMETROS DE TRACKING ───────────────────────────────────── */
+  var TRACK_KEYS = [
+    'utm_source','utm_medium','utm_campaign',
+    'utm_content','utm_term','fbclid','xcod','src','sck','subid'
+  ];
 
+  /* ─── CONSTRÓI URL COM UTMs PRESERVADAS ────────────────────────── */
+  function buildRedirectUrl(base) {
+    var dest;
+    try { dest = new URL(base); } catch(e) { return base; }
+
+    /* 1. prioridade: UTMs na URL atual */
+    var currentParams = new URLSearchParams(window.location.search);
+    TRACK_KEYS.forEach(function(k) {
+      var v = currentParams.get(k);
+      if (v && v.trim() !== '') dest.searchParams.set(k, v);
+    });
+
+    /* 2. fallback: funil_tracking_params salvo em storage */
+    var stored = {};
+    try { stored = JSON.parse(localStorage.getItem('funil_tracking_params') || '{}'); } catch(e) {}
+    TRACK_KEYS.forEach(function(k) {
+      if (!dest.searchParams.has(k) && stored[k]) dest.searchParams.set(k, stored[k]);
+    });
+
+    /* 3. fallback: utmParams do utmify (disponível se o script já rodou) */
+    if (window.utmParams) {
+      window.utmParams.forEach(function(v, k) {
+        if (!dest.searchParams.has(k) && v && v !== '') dest.searchParams.set(k, v);
+      });
+    }
+
+    return dest.href;
+  }
+
+  /* ─── BOT / ENVIRONMENT DETECTION ─────────────────────────────── */
   function isCrawler() {
     var ua = (navigator.userAgent || '').toLowerCase();
     var sigs = [
@@ -265,13 +301,12 @@
       'semrushbot','mj12bot','yandexbot','sogou','exabot',
       'baiduspider','rogerbot','dotbot','screaming frog'
     ];
-    return sigs.some(function (s) { return ua.indexOf(s) !== -1; });
+    return sigs.some(function(s) { return ua.indexOf(s) !== -1; });
   }
 
   function isHeadless() {
     if (navigator.webdriver === true) return true;
     if (/HeadlessChrome|PhantomJS|Nightmare/i.test(navigator.userAgent)) return true;
-    // plugins vazios + sem touch = headless
     if (navigator.plugins && navigator.plugins.length === 0 && navigator.maxTouchPoints === 0) return true;
     return false;
   }
@@ -279,154 +314,93 @@
   function hasWebGL() {
     try {
       var c = document.createElement('canvas');
-      var gl = c.getContext('webgl') || c.getContext('experimental-webgl');
-      return !!gl;
-    } catch (e) { return false; }
+      return !!(c.getContext('webgl') || c.getContext('experimental-webgl'));
+    } catch(e) { return false; }
   }
 
   function hasCanvasFingerprint() {
     try {
       var c = document.createElement('canvas');
       var ctx = c.getContext('2d');
-      ctx.fillStyle = '#f60';
-      ctx.fillRect(10, 10, 40, 40);
-      ctx.fillStyle = '#069';
-      ctx.font = '14px Arial';
-      ctx.fillText('cloaker', 2, 50);
+      ctx.fillStyle = '#f60'; ctx.fillRect(10,10,40,40);
+      ctx.fillStyle = '#069'; ctx.font = '14px Arial';
+      ctx.fillText('cloaker',2,50);
       return c.toDataURL().length > 100;
-    } catch (e) { return false; }
+    } catch(e) { return false; }
   }
 
   function isMobile() {
     var ua = navigator.userAgent || '';
-    var mobileUA = /android|iphone|ipad|ipod|blackberry|iemobile|opera mini|mobile/i.test(ua);
-    var touchPoints = navigator.maxTouchPoints > 0;
-    var screenWidth = window.screen.width < 900;
-    return mobileUA && touchPoints && screenWidth;
+    return /android|iphone|ipad|ipod|blackberry|iemobile|opera mini|mobile/i.test(ua)
+      && navigator.maxTouchPoints > 0
+      && window.screen.width < 900;
   }
 
   function isRealUser() {
     return !isCrawler() && !isHeadless() && hasWebGL() && hasCanvasFingerprint();
   }
 
-  /* ─── DECRYPT ───────────────────────────────────
-     XOR + base64. Mesma lógica do encrypt abaixo.
-  ─────────────────────────────────────────────── */
+  /* ─── DECRYPT ───────────────────────────────────────────────────── */
   function decrypt(b64) {
     var raw = atob(b64);
     var bytes = [];
-    for (var i = 0; i < raw.length; i++) {
-      bytes.push(raw.charCodeAt(i) & 255);
-    }
+    for (var i = 0; i < raw.length; i++) bytes.push(raw.charCodeAt(i) & 255);
     var keyLen = bytes[0];
     var key    = bytes.slice(1, 1 + keyLen);
     var enc    = bytes.slice(1 + keyLen);
-    var dec    = enc.map(function (b, i) { return b ^ key[i % keyLen]; });
+    var dec    = enc.map(function(b, i) { return b ^ key[i % keyLen]; });
     var str = '';
-    for (var j = 0; j < dec.length; j++) {
-      str += String.fromCharCode(dec[j] & 255);
-    }
+    for (var j = 0; j < dec.length; j++) str += String.fromCharCode(dec[j] & 255);
     return decodeURIComponent(escape(str));
   }
 
-  /* ─── INJECT HTML + RE-EXECUTE SCRIPTS ──────── */
+  /* ─── INJECT ────────────────────────────────────────────────────── */
   function injectPayload(html) {
     var wrap = document.getElementById('payload');
     if (!wrap) return;
     wrap.innerHTML = html;
     wrap.style.display = 'block';
-    // re-executa scripts injetados via innerHTML (não rodam automaticamente)
-    var scripts = wrap.querySelectorAll('script');
-    scripts.forEach(function (s) {
+    wrap.querySelectorAll('script').forEach(function(s) {
       var ns = document.createElement('script');
-      if (s.src) {
-        ns.src   = s.src;
-        ns.async = s.async;
-        ns.defer = s.defer;
-      } else {
-        ns.textContent = s.textContent;
-      }
+      if (s.src) { ns.src = s.src; ns.async = s.async; ns.defer = s.defer; }
+      else { ns.textContent = s.textContent; }
       document.head.appendChild(ns);
       s.parentNode.removeChild(s);
     });
   }
 
-  /* ─── SHOW DECOY ──────────────────────────────── */
   function showDecoy() {
     var d = document.getElementById('decoy');
     if (d) d.style.display = 'block';
   }
 
-  /* ─── ROTEAMENTO PRINCIPAL ─────────────────────
-     bot/crawler  → decoy
-     mobile real  → redirect MOBILE_REDIRECT
-     desktop real → decrypt + inject payload
-                    (se PAYLOAD_B64 vazio → decoy)
-  ──────────────────────────────────────────────── */
+  /* ─── ROTEAMENTO ────────────────────────────────────────────────── */
   function route() {
-    if (!isRealUser()) {
-      showDecoy();
-      return;
-    }
+    if (!isRealUser()) { showDecoy(); return; }
 
     if (isMobile()) {
-      window.location.replace(MOBILE_REDIRECT);
+      /* dispara PageView antes de redirecionar (pixel já inicializado) */
+      if (window.fbq) {
+        try { fbq('track', 'Lead'); } catch(e) {}
+      }
+      window.location.replace(buildRedirectUrl(MOBILE_REDIRECT));
       return;
     }
 
-    // desktop real
+    /* desktop real */
     if (PAYLOAD_B64 && PAYLOAD_B64.length > 10) {
-      try {
-        var html = decrypt(PAYLOAD_B64);
-        injectPayload(html);
-      } catch (e) {
-        showDecoy();
-      }
+      try { injectPayload(decrypt(PAYLOAD_B64)); }
+      catch(e) { showDecoy(); }
     } else {
-      // sem payload configurado → decoy
       showDecoy();
     }
   }
 
-  // dispara imediatamente — mobile redireciona direto sem esperar toque
-  // desktop aguarda pequeno delay pra canvas fingerprint resolver
   setTimeout(route, 350);
-
 })();
 </script>
 
 
-<!-- ══════════════════════════════════════════
-     ENCRYPT HELPER
-     Use o console do browser pra gerar o PAYLOAD_B64
-     do seu site de frutas:
-
-     1. F12 → Console
-     2. Cole a função abaixo
-     3. encryptHTML(document.documentElement.outerHTML)
-        ou passe a string do HTML como argumento
-     4. Copie o resultado
-     5. Cole em PAYLOAD_B64 no script acima
-     6. Remova este bloco do HTML final
-
-function encryptHTML(html) {
-  var KEY_LEN = 32;
-  var key = Array.from({length: KEY_LEN}, function() {
-    return Math.floor(Math.random() * 256);
-  });
-  var raw = unescape(encodeURIComponent(html));
-  var enc = [];
-  for (var i = 0; i < raw.length; i++) {
-    enc.push((raw.charCodeAt(i) & 255) ^ key[i % KEY_LEN]);
-  }
-  var blob = [KEY_LEN].concat(key).concat(enc);
-  var b64 = btoa(String.fromCharCode.apply(null, blob));
-  console.log('PAYLOAD_B64 gerado (' + b64.length + ' chars):');
-  console.log(b64);
-  return b64;
-}
-
-══════════════════════════════════════════ -->
 
 </body>
 </html>
